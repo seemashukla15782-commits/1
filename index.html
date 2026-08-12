@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Do You Like Me? 💗</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #ffd6e7, #ffeef5, #ffd1dc);
+    }
+
+    .card {
+      width: 90%;
+      max-width: 450px;
+      padding: 40px 25px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 30px;
+      box-shadow: 0 20px 60px rgba(255, 80, 130, 0.25);
+      position: relative;
+      z-index: 2;
+    }
+
+    .heart {
+      font-size: 70px;
+      animation: heartbeat 1.2s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.18);
+      }
+    }
+
+    h1 {
+      color: #ff4f81;
+      font-size: 32px;
+      margin: 15px 0 10px;
+    }
+
+    p {
+      color: #777;
+      font-size: 17px;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      min-height: 55px;
+      position: relative;
+    }
+
+    button {
+      border: none;
+      padding: 14px 25px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    #yesBtn {
+      background: #ff4f81;
+      color: white;
+      box-shadow: 0 8px 20px rgba(255, 79, 129, 0.3);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.08);
+      background: #ff3670;
+    }
+
+    #noBtn {
+      background: #eee;
+      color: #555;
+      position: relative;
+      transition: left 0.15s ease, top 0.15s ease;
+    }
+
+    .message {
+      display: none;
+      animation: pop 0.5s ease;
+    }
+
+    .message h2 {
+      color: #ff4f81;
+      font-size: 30px;
+    }
+
+    .message p {
+      font-size: 19px;
+      color: #555;
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0.5);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 25px;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.8;
+      }
+      to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating hearts -->
+  <div class="floating-heart" style="left:10%; animation-duration:7s;">💗</div>
+  <div class="floating-heart" style="left:25%; animation-duration:9s; animation-delay:2s;">💕</div>
+  <div class="floating-heart" style="left:45%; animation-duration:6s; animation-delay:1s;">💖</div>
+  <div class="floating-heart" style="left:65%; animation-duration:8s; animation-delay:3s;">💘</div>
+  <div class="floating-heart" style="left:85%; animation-duration:7s; animation-delay:1s;">💞</div>
+
+  <div class="card">
+
+    <div id="question">
+      <div class="heart">❤️</div>
+
+      <h1>Hey You... 🥺</h1>
+
+      <p>
+        I have a very important question for you...
+        <br><br>
+        <b>Do you like me? 💕</b>
+      </p>
+
+      <div class="buttons">
+        <button id="yesBtn">Yes, I do! 💖</button>
+        <button id="noBtn">No 😭</button>
+      </div>
+    </div>
+
+    <div class="message" id="message">
+      <div class="heart">🥰</div>
+
+      <h2>YAYYYY! 💕</h2>
+
+      <p>
+        I knew it! 😭❤️
+        <br><br>
+        You just made me the happiest person ever. 💗
+        <br><br>
+        Maybe this is the beginning of something beautiful... 🌸
+      </p>
+
+      <div style="font-size: 35px;">
+        💕 💖 💕
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const question = document.getElementById("question");
+    const message = document.getElementById("message");
+
+    // Make the NO button run away 😈
+    function moveButton() {
+      const padding = 20;
+
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      const randomX = Math.max(padding, Math.random() * maxX);
+      const randomY = Math.max(padding, Math.random() * maxY);
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    }
+
+    // Works with mouse
+    noBtn.addEventListener("mouseenter", moveButton);
+
+    // Works with phones/touchscreens
+    noBtn.addEventListener("touchstart", function(e) {
+      e.preventDefault();
+      moveButton();
+    });
+
+    // Extra protection if they somehow click it
+    noBtn.addEventListener("click", moveButton);
+
+    // YES button
+    yesBtn.addEventListener("click", function() {
+      question.style.display = "none";
+      noBtn.style.display = "none";
+      message.style.display = "block";
+
+      createHearts();
+    });
+
+    // Celebration hearts
+    function createHearts() {
+      for (let i = 0; i < 30; i++) {
+        const heart = document.createElement("div");
+
+        heart.innerHTML = ["❤️", "💖", "💕", "💗", "💘"][Math.floor(Math.random() * 5)];
+
+        heart.style.position = "fixed";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = "100vh";
+        heart.style.fontSize = (20 + Math.random() * 25) + "px";
+        heart.style.zIndex = "10";
+        heart.style.pointerEvents = "none";
+
+        document.body.appendChild(heart);
+
+        heart.animate(
+          [
+            {
+              transform: "translateY(0) rotate(0deg)",
+              opacity: 1
+            },
+            {
+              transform: `translateY(-110vh) rotate(${Math.random() * 720}deg)`,
+              opacity: 0
+            }
+          ],
+          {
+            duration: 3000 + Math.random() * 3000,
+            easing: "ease-out"
+          }
+        );
+
+        setTimeout(() => heart.remove(), 6000);
+      }
+    }
+  </script>
+
+</body>
+</html>
